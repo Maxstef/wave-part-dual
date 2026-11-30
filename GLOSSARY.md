@@ -47,7 +47,7 @@ marked explicitly because the letters were apparently running out.
 [DiT](#dit--diffusion-transformer), [DP](#dp--data-parallelism),
 [DQN](#dqn--deep-q-network)
 
-**E:** [ELBO](#elbo--evidence-lower-bound),
+**E:** [EKF](#ekf--extended-kalman-filter), [ELBO](#elbo--evidence-lower-bound),
 [ELU](#elu--exponential-linear-unit), [EOS](#eos--end-of-sequence),
 [Erosion](#erosion), [Exposure](#exposure), [Extrinsics](#extrinsics)
 
@@ -146,6 +146,8 @@ marked explicitly because the letters were apparently running out.
 [Thresholding](#thresholding), [THW](#thw--time-height-width),
 [TP](#tp--true-positive-or-tensor-parallelism),
 [TPU](#tpu--tensor-processing-unit)
+
+**U:** [UKF](#ukf--unscented-kalman-filter)
 
 **V:** [VAE](#vae--variational-autoencoder), [VGG](#vgg--visual-geometry-group),
 [ViT](#vit--vision-transformer), [VLA](#vla--vision-language-action),
@@ -496,6 +498,17 @@ and [Notebook 04 — Kalman filtering and motion prediction](notebooks/object_tr
 A state-estimation method that combines a motion prediction with noisy
 measurements. In tracking it can smooth detections, predict short gaps, and
 report growing uncertainty while the object is not observed.
+
+### EKF — Extended Kalman Filter
+
+A Kalman-filter variant for nonlinear motion or measurement relationships. It
+locally approximates them using derivatives, then performs a familiar
+prediction-and-correction cycle.
+
+### UKF — Unscented Kalman Filter
+
+A nonlinear Kalman-filter variant that passes a small set of carefully chosen
+sample points through the nonlinear model instead of calculating derivatives.
 
 ### Covariance
 
