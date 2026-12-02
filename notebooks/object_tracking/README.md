@@ -45,6 +45,9 @@ easy excuses.
 4. [`04_kalman_filter_and_motion_prediction.ipynb`](./04_kalman_filter_and_motion_prediction.ipynb)
    — noisy and missing measurements, constant-velocity prediction, correction,
    uncertainty, trust parameters, and the consequences of a robot changing its mind.
+5. [`05_multi_object_tracking.ipynb`](./05_multi_object_tracking.ipynb)
+   — anonymous detections, association costs, greedy and Hungarian matching,
+   motion prediction, identity switches, and track birth and death.
 
 ## Project organization
 

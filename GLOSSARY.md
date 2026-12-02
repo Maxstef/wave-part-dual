@@ -13,7 +13,7 @@ marked explicitly because the letters were apparently running out.
 
 **A:** [AE](#ae--autoencoder), [AI](#ai--artificial-intelligence),
 [AP](#ap--average-precision), [API](#api--application-programming-interface),
-[Aperture problem](#aperture-problem), [AR](#ar--autoregressive),
+[Aperture problem](#aperture-problem), [AR](#ar--autoregressive), [Association](#association),
 [ARO](#aro--attribution-relation-and-order)
 
 **B:** [Baseline](#baseline), [Bayer pattern](#bayer-pattern),
@@ -64,16 +64,17 @@ marked explicitly because the letters were apparently running out.
 
 **G:** [Gain](#gain), [GAN](#gan--generative-adversarial-network),
 [GAP](#gap--global-average-pooling), [Gaussian filter](#gaussian-filter),
+[Gating](#gating),
 [GELU](#gelu--gaussian-error-linear-unit),
 [GPU](#gpu--graphics-processing-unit),
 [Grad-CAM](#grad-cam--gradient-weighted-class-activation-mapping),
 [GRU](#gru--gated-recurrent-unit)
 
-**H:** [Homogeneous coordinates](#homogeneous-coordinates),
+**H:** [Homogeneous coordinates](#homogeneous-coordinates), [Hungarian algorithm](#hungarian-algorithm),
 [Hough transform](#hough-transform), [HSDP](#hsdp--hybrid-sharded-data-parallel),
 [HSV](#hsv--hue-saturation-value)
 
-**I:** [I3D](#i3d--inflated-3d-convnet), [Image pyramid](#image-pyramid),
+**I:** [I3D](#i3d--inflated-3d-convnet), [Identity switch](#identity-switch), [Image pyramid](#image-pyramid),
 [InfoNCE](#infonce--information-noise-contrastive-estimation),
 [Inlier](#inlier), [Intrinsics](#intrinsics), [IoU](#iou--intersection-over-union),
 [IR](#ir--infrared), [IRL](#irl--inverse-reinforcement-learning)
@@ -96,7 +97,7 @@ marked explicitly because the letters were apparently running out.
 [MLE](#mle--maximum-likelihood-estimation),
 [MLP](#mlp--multilayer-perceptron), [MoCo](#moco--momentum-contrast),
 [MOG/MOG2](#mogmog2--mixture-of-gaussians), [Morphology](#morphology),
-[Motion vector](#motion-vector), [MPC](#mpc--model-predictive-control),
+[Motion vector](#motion-vector), [MOT](#mot--multi-object-tracking), [MPC](#mpc--model-predictive-control),
 [MSE](#mse--mean-squared-error)
 
 **N:** [NCHW](#nchw--batch-channel-height-width),
@@ -491,7 +492,37 @@ intensity change and therefore highlight edges.
 Representative sources: [Notebook 01 — motion and background subtraction](notebooks/object_tracking/01_motion_and_background_subtraction.ipynb),
 [Notebook 02 — optical flow and point tracking](notebooks/object_tracking/02_optical_flow_and_point_tracking.ipynb),
 [Notebook 03 — single-object tracking](notebooks/object_tracking/03_single_object_tracking.ipynb),
-and [Notebook 04 — Kalman filtering and motion prediction](notebooks/object_tracking/04_kalman_filter_and_motion_prediction.ipynb).
+[Notebook 04 — Kalman filtering and motion prediction](notebooks/object_tracking/04_kalman_filter_and_motion_prediction.ipynb),
+and [Notebook 05 — multi-object tracking](notebooks/object_tracking/05_multi_object_tracking.ipynb).
+
+### MOT — Multi-Object Tracking
+
+Maintaining locations and persistent identities for several objects across
+video frames. It usually combines detections, motion prediction, association,
+and rules for creating and retiring tracks.
+
+### Association
+
+The step that decides which new detection belongs to which existing track.
+Association uses a cost such as distance, overlap, or appearance difference
+and normally enforces one-to-one matches.
+
+### Gating
+
+Rejecting candidate track–detection pairs whose cost is too large to be
+plausible. A gate allows both tracks and detections to remain unmatched instead
+of forcing every rectangle into an unhappy relationship.
+
+### Hungarian algorithm
+
+An algorithm for finding the minimum-total-cost one-to-one assignment. In
+tracking it distributes detections among tracks globally rather than grabbing
+only the cheapest pair first.
+
+### Identity switch
+
+A tracking failure where an existing track ID stops following its original
+object and begins following another one, often during a crossing or occlusion.
 
 ### Kalman filter (KF)
 
